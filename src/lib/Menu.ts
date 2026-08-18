@@ -28,6 +28,7 @@ import {
   altKey,
   chromeVersion,
   cmdOrCtrlShortcutKey,
+  catchUpToggleShortcutKey,
   downloadsShortcutKey,
   electronVersion,
   isLinux,
@@ -45,6 +46,7 @@ import {
   workspaceToggleShortcutKey,
 } from '../environment';
 import { ferdiumVersion } from '../environment-remote';
+import { aiWorkspaceActions } from '../features/aiWorkspace/actions';
 import { todoActions } from '../features/todos/actions';
 import workspaceActions from '../features/workspaces/actions';
 import { workspaceStore } from '../features/workspaces/index';
@@ -222,7 +224,7 @@ export const menuItems = defineMessages({
   },
   debugInfoCopiedHeadline: {
     id: 'menu.help.debugInfoCopiedHeadline',
-    defaultMessage: 'Ferdium Debug Information',
+    defaultMessage: 'OneChat Debug Information',
   },
   debugInfoCopiedBody: {
     id: 'menu.help.debugInfoCopiedBody',
@@ -262,7 +264,7 @@ export const menuItems = defineMessages({
   },
   about: {
     id: 'menu.app.about',
-    defaultMessage: 'About Ferdium',
+    defaultMessage: 'About OneChat',
   },
   checkForUpdates: {
     id: 'menu.app.checkForUpdates',
@@ -347,6 +349,14 @@ export const menuItems = defineMessages({
   disableTodos: {
     id: 'menu.todos.disableTodos',
     defaultMessage: 'Disable Todos',
+  },
+  openCatchUp: {
+    id: 'menu.ai.openCatchUp',
+    defaultMessage: 'Open Catch me up',
+  },
+  closeCatchUp: {
+    id: 'menu.ai.closeCatchUp',
+    defaultMessage: 'Close Catch me up',
   },
   serviceGoHome: {
     id: 'menu.services.goHome',
@@ -578,6 +588,18 @@ function titleBarTemplateFactory(
               },
             });
           },
+        },
+        {
+          label: intl.formatMessage(
+            window['ferdium']?.stores?.aiWorkspace?.isPanelVisible
+              ? menuItems.closeCatchUp
+              : menuItems.openCatchUp,
+          ),
+          accelerator: `${catchUpToggleShortcutKey()}`,
+          click: () => {
+            aiWorkspaceActions.togglePanel();
+          },
+          enabled: window['ferdium']?.stores?.user?.isLoggedIn,
         },
         {
           label: intl.formatMessage(menuItems.toggleDarkMode),

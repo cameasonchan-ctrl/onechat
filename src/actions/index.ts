@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 
+import { aiWorkspaceActions } from '../features/aiWorkspace/actions';
 import { todoActions } from '../features/todos/actions';
 import workspaces from '../features/workspaces/actions';
 import app from './app';
@@ -27,4 +28,5 @@ export default Object.assign(
   defineActions(actions, PropTypes.checkPropTypes),
   { workspaces },
   { todos: todoActions },
+  { aiWorkspace: aiWorkspaceActions },
 );

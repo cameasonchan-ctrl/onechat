@@ -49,3 +49,5 @@ export const downloadsShortcutKey = (isAccelerator = true) =>
   `${cmdOrCtrlShortcutKey(isAccelerator)}+J`;
 export const toggleFullScreenKey = () =>
   isMac ? `CTRL + ${cmdKey} + F` : 'F11';
+export const catchUpToggleShortcutKey = (isAccelerator = true) =>
+  `${cmdOrCtrlShortcutKey(isAccelerator)}+${shiftKey(isAccelerator)}+U`;

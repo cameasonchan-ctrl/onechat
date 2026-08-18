@@ -3,6 +3,7 @@ import {
   mdiBellOff,
   mdiCheckAll,
   mdiChevronDown,
+  mdiCreation,
   mdiChevronRight,
   mdiCog,
   mdiDownload,
@@ -28,9 +29,12 @@ import {
   muteFerdiumShortcutKey,
   settingsShortcutKey,
   splitModeToggleShortcutKey,
+  catchUpToggleShortcutKey,
   todosToggleShortcutKey,
   workspaceToggleShortcutKey,
 } from '../../environment';
+import { aiWorkspaceStore } from '../../features/aiWorkspace';
+import { aiWorkspaceActions } from '../../features/aiWorkspace/actions';
 import { todosStore } from '../../features/todos';
 import { todoActions } from '../../features/todos/actions';
 import globalMessages from '../../i18n/globalMessages';
@@ -74,7 +78,15 @@ const messages = defineMessages({
   },
   lockFerdium: {
     id: 'sidebar.lockFerdium',
-    defaultMessage: 'Lock Ferdium',
+    defaultMessage: 'Lock OneChat',
+  },
+  openCatchUp: {
+    id: 'sidebar.openCatchUp',
+    defaultMessage: 'Open Catch me up',
+  },
+  closeCatchUp: {
+    id: 'sidebar.closeCatchUp',
+    defaultMessage: 'Close Catch me up',
   },
 });
 
@@ -172,6 +184,9 @@ class Sidebar extends Component<IProps, IState> {
     const todosToggleMessage = todosStore.isTodosPanelVisible
       ? messages.closeTodosDrawer
       : messages.openTodosDrawer;
+    const catchUpToggleMessage = aiWorkspaceStore.isPanelVisible
+      ? messages.closeCatchUp
+      : messages.openCatchUp;
 
     const workspaceToggleMessage = isWorkspaceDrawerOpen
       ? messages.closeWorkspaceDrawer
@@ -301,6 +316,24 @@ class Sidebar extends Component<IProps, IState> {
             )} (${muteFerdiumShortcutKey(false)})`}
           >
             <Icon icon={isAppMuted ? mdiBellOff : mdiBell} size={1.5} />
+          </button>
+        ) : null}
+        {!isMenuCollapsed ? (
+          <button
+            type="button"
+            onClick={() => {
+              aiWorkspaceActions.togglePanel();
+              this.updateToolTip();
+            }}
+            className={`sidebar__button sidebar__button--catch-up ${
+              aiWorkspaceStore.isPanelVisible ? 'is-active' : ''
+            }`}
+            data-tooltip-id="tooltip-sidebar-button"
+            data-tooltip-content={`${intl.formatMessage(
+              catchUpToggleMessage,
+            )} (${catchUpToggleShortcutKey(false)})`}
+          >
+            <Icon icon={mdiCreation} size={1.5} />
           </button>
         ) : null}
         {todosStore.isFeatureEnabledByUser && !isMenuCollapsed ? (
