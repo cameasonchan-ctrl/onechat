@@ -2,10 +2,13 @@ directories:
   app: ./build
   output: ./out
 
-appId: "org.ferdium.ferdium-app"
+appId: "chat.onechat.app"
 
+# Keep Ferdium GitHub releases for electron-updater. This fork does not run a OneChat update server.
 publish:
   provider: github
+  owner: ferdium
+  repo: ferdium-app
 
 snap:
   base: core22
@@ -25,7 +28,7 @@ nsis:
 
 portable:
   artifactName: "${productName}-${os}-Portable-${version}-${arch}.${ext}"
-  unpackDirName: "Ferdium-Unpacked"
+  unpackDirName: "OneChat-Unpacked"
 
 dmg:
   background: ./build-helpers/images/dmgInstaller.tiff
@@ -53,8 +56,8 @@ rpm:
 afterSign: ./build-helpers/notarize.js
 
 protocols:
-  name: Ferdium
-  schemes: [ferdium]
+  name: OneChat
+  schemes: [onechat]
 
 asarUnpack:
   - ./recipes
@@ -98,10 +101,10 @@ win:
 linux:
   icon: ./build-helpers/images/icons
   category: Network;InstantMessaging;
-  executableName: ferdium
-  synopsis: "Messaging app for WhatsApp, Slack, Telegram, Gmail, Google Chat, and many more."
+  executableName: onechat
+  synopsis: "OneChat: messaging services in one window, plus a local AI assistant."
   # Note: Please keep the description as a single-line string, as this will become the Comment in the ferdium.desktop Linux launcher file, which requires a single line.
-  description: 'Desktop app bringing all your messaging services into one installable'
+  description: 'OneChat (Ferdium fork) brings messaging services into one installable, with a local Catch-up assistant'
   artifactName: "${productName}-${os}-${version}.${ext}"
   target:
     - target: AppImage

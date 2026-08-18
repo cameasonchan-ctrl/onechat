@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Ferdium is an Electron desktop app that aggregates messaging services (Slack, WhatsApp, Gmail, etc.) into a single window. It's a hard fork of Franz with no restrictions. Uses Electron + React + MobX + TypeScript with an embedded AdonisJS internal server.
+OneChat is a Path B Ferdium fork (Franz-style multi-messenger Electron app) with a local Catch-up AI panel. Most of the architecture below is still Ferdium. Uses Electron + React + MobX + TypeScript with an embedded AdonisJS internal server.
 
 ## Essential Commands
 

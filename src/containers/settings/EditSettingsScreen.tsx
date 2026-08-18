@@ -132,6 +132,18 @@ const messages = defineMessages({
     id: 'settings.app.form.translatorLanguage',
     defaultMessage: 'Default Translator language',
   },
+  aiApiBaseUrl: {
+    id: 'settings.app.form.aiApiBaseUrl',
+    defaultMessage: 'OpenAI-compatible base URL',
+  },
+  aiApiKey: {
+    id: 'settings.app.form.aiApiKey',
+    defaultMessage: 'API key (stored only on this machine)',
+  },
+  aiModel: {
+    id: 'settings.app.form.aiModel',
+    defaultMessage: 'Model name',
+  },
   hibernateOnStartup: {
     id: 'settings.app.form.hibernateOnStartup',
     defaultMessage: 'Keep services in hibernation on startup',
@@ -504,6 +516,9 @@ class EditSettingsScreen extends Component<
       automaticUpdates: Boolean(settingsData.automaticUpdates), // we need this info in the main process as well
       locale: settingsData.locale, // we need this info in the main process as well
       sandboxServices: Boolean(settingsData.sandboxServices),
+      aiApiBaseUrl: String(settingsData.aiApiBaseUrl || ''),
+      aiApiKey: String(settingsData.aiApiKey || ''),
+      aiModel: String(settingsData.aiModel || ''),
     };
 
     const newShortcuts = {
@@ -1371,6 +1386,31 @@ class EditSettingsScreen extends Component<
           ),
           default: DEFAULT_SHORTCUTS.activateServiceUsesAlt,
           type: 'checkbox',
+        },
+        aiApiBaseUrl: {
+          label: intl.formatMessage(messages.aiApiBaseUrl),
+          value: ifUndefined<string>(
+            settings.all.app.aiApiBaseUrl,
+            DEFAULT_APP_SETTINGS.aiApiBaseUrl,
+          ),
+          default: DEFAULT_APP_SETTINGS.aiApiBaseUrl,
+        },
+        aiApiKey: {
+          label: intl.formatMessage(messages.aiApiKey),
+          value: ifUndefined<string>(
+            settings.all.app.aiApiKey,
+            DEFAULT_APP_SETTINGS.aiApiKey,
+          ),
+          default: DEFAULT_APP_SETTINGS.aiApiKey,
+          type: 'password',
+        },
+        aiModel: {
+          label: intl.formatMessage(messages.aiModel),
+          value: ifUndefined<string>(
+            settings.all.app.aiModel,
+            DEFAULT_APP_SETTINGS.aiModel,
+          ),
+          default: DEFAULT_APP_SETTINGS.aiModel,
         },
       },
     };

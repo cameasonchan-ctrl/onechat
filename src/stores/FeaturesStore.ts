@@ -8,6 +8,7 @@ import {
 import type { Stores } from '../@types/stores.types';
 import type { Actions } from '../actions/lib/actions';
 import type { ApiInterface } from '../api';
+import aiWorkspace from '../features/aiWorkspace';
 import appearance from '../features/appearance';
 import basicAuth from '../features/basicAuth';
 import communityRecipes from '../features/communityRecipes';
@@ -88,5 +89,6 @@ export default class FeaturesStore extends TypedStore {
     communityRecipes(this.stores, this.actions);
     todos(this.stores, this.actions);
     appearance(this.stores);
+    aiWorkspace(this.stores, this.actions);
   }
 }

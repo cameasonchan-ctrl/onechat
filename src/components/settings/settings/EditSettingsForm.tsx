@@ -120,6 +120,19 @@ const messages = defineMessages({
     id: 'settings.app.headlineAppearance',
     defaultMessage: 'Appearance',
   },
+  headlineAI: {
+    id: 'settings.app.headlineAI',
+    defaultMessage: 'AI',
+  },
+  sectionAI: {
+    id: 'settings.app.sectionAI',
+    defaultMessage: 'Catch me up / assistant',
+  },
+  aiInfo: {
+    id: 'settings.app.aiInfo',
+    defaultMessage:
+      'Talks to any OpenAI-compatible endpoint. The key is saved only in this app local settings file. OneChat cannot read service webview contents — paste text into the Catch me up panel.',
+  },
   sectionMain: {
     id: 'settings.app.sectionMain',
     defaultMessage: 'Main',
@@ -615,6 +628,19 @@ class EditSettingsForm extends Component<IProps, IState> {
                 {intl.formatMessage(messages.headlineLanguage)}
               </H5>
               <H5
+                id="ai"
+                className={
+                  this.state.activeSetttingsTab === 'ai'
+                    ? 'badge badge--primary'
+                    : 'badge'
+                }
+                onClick={() => {
+                  this.setActiveSettingsTab('ai');
+                }}
+              >
+                {intl.formatMessage(messages.headlineAI)}
+              </H5>
+              <H5
                 id="advanced"
                 className={
                   this.state.activeSetttingsTab === 'advanced'
@@ -1101,6 +1127,24 @@ class EditSettingsForm extends Component<IProps, IState> {
                   {intl.formatMessage(messages.translationHelp)}{' '}
                   <Icon icon={mdiOpenInNew} />
                 </a>
+              </div>
+            )}
+
+            {this.state.activeSetttingsTab === 'ai' && (
+              <div>
+                <H2 className="settings__section_header">
+                  {intl.formatMessage(messages.sectionAI)}
+                </H2>
+                <p className="settings__message">
+                  {intl.formatMessage(messages.aiInfo)}
+                </p>
+                <Input {...form.$('aiApiBaseUrl').bind()} />
+                <Input
+                  type="password"
+                  showPasswordToggle
+                  {...form.$('aiApiKey').bind()}
+                />
+                <Input {...form.$('aiModel').bind()} />
               </div>
             )}
 

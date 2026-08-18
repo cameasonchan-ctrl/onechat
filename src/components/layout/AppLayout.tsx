@@ -20,6 +20,7 @@ import InfoBar from '../ui/InfoBar';
 import ErrorBoundary from '../util/ErrorBoundary';
 
 import { isMac, isSnap, isWindows } from '../../environment';
+import CatchUpScreen from '../../features/aiWorkspace/containers/CatchUpScreen';
 import Todos from '../../features/todos/containers/TodosScreen';
 import { workspaceStore } from '../../features/workspaces';
 import WorkspaceSwitchingIndicator from '../../features/workspaces/components/WorkspaceSwitchingIndicator';
@@ -238,6 +239,7 @@ class AppLayout extends Component<PropsWithChildren<IProps>, IState> {
                 <Outlet />
               </div>
               <Todos />
+              <CatchUpScreen />
             </div>
           </div>
         </ErrorBoundary>

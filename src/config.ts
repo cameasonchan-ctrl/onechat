@@ -517,7 +517,12 @@ export const FILE_SYSTEM_SETTINGS_TYPES = ['app', 'proxy', 'shortcuts'];
 export const LOCAL_SERVER = 'You are using Ferdium without a server';
 export const SERVER_NOT_LOADED = 'Ferdium::SERVER_NOT_LOADED';
 
-export const ALLOWED_PROTOCOLS = ['https:', 'http:', 'ftp:', 'ferdium:'];
+export const ALLOWED_PROTOCOLS = ['https:', 'http:', 'ftp:', 'ferdium:', 'onechat:', 'onechat-dev:'];
+
+export const DEFAULT_AI_API_BASE_URL = 'https://api.openai.com/v1';
+export const DEFAULT_AI_MODEL = 'gpt-4o-mini';
+export const DEFAULT_AI_PANEL_WIDTH = 360;
+export const AI_PANEL_MIN_WIDTH = 280;
 
 export const DEFAULT_TODOS_WIDTH = 300;
 export const TODOS_MIN_WIDTH = 200;
@@ -622,6 +627,9 @@ export const DEFAULT_APP_SETTINGS = {
   keepAllWorkspacesLoaded: false,
   useSelfSignedCertificates: false,
   sandboxServices: true,
+  aiApiBaseUrl: DEFAULT_AI_API_BASE_URL,
+  aiApiKey: '',
+  aiModel: DEFAULT_AI_MODEL,
 };
 
 export const DEFAULT_SERVICE_SETTINGS = {

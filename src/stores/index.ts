@@ -1,6 +1,7 @@
 import type { RouterStore } from '@superwf/mobx-react-router';
 import type { Actions } from '../actions/lib/actions';
 import type { ApiInterface } from '../api';
+import { aiWorkspaceStore } from '../features/aiWorkspace';
 import { communityRecipesStore } from '../features/communityRecipes';
 import { todosStore } from '../features/todos';
 import { workspaceStore } from '../features/workspaces';
@@ -30,6 +31,7 @@ export interface RealStores {
   workspaces: typeof workspaceStore;
   communityRecipes: typeof communityRecipesStore;
   todos: typeof todosStore;
+  aiWorkspace: typeof aiWorkspaceStore;
 }
 
 export default (
@@ -53,6 +55,7 @@ export default (
     workspaces: workspaceStore,
     communityRecipes: communityRecipesStore,
     todos: todosStore,
+    aiWorkspace: aiWorkspaceStore,
   });
 
   // Initialize all stores
